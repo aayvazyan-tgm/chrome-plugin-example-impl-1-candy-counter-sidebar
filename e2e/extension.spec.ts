@@ -1,22 +1,22 @@
 import { test, expect } from './fixtures';
-import { Page } from '@playwright/test';
 
 test.describe('Chrome Extension E2E Tests', () => {
-  test('should load extension popup', async ({ context, extensionId }) => {
-    // Navigate to popup
-    const popup = await context.newPage();
-    await popup.goto(`chrome-extension://${extensionId}/popup/popup.html`);
+  test('should load extension sidebar', async ({ context, extensionId }) => {
+    // Navigate to sidebar
+    const sidebar = await context.newPage();
+    await sidebar.goto(`chrome-extension://${extensionId}/sidebar/sidebar.html`);
 
-    // Wait for popup to load
-    await popup.waitForLoadState('networkidle');
+    // Wait for sidebar to load
+    await sidebar.waitForLoadState('networkidle');
 
-    // Check popup content
-    const heading = popup.locator('h1');
-    await expect(heading).toHaveText('Hello World');
+    // Check sidebar content - Candy Counter greeting
+    const greeting = sidebar.locator('#greeting');
+    await expect(greeting).toBeVisible();
 
-    // Check welcome message
-    const message = popup.locator('p').first();
-    await expect(message).toHaveText('Welcome to your Chrome Extension!');
+    // Check candy count display
+    const candyCount = sidebar.locator('#candy-count');
+    await expect(candyCount).toBeVisible();
+    await expect(candyCount).toHaveText('0');
   });
 
   test('should open options page with settings', async ({ context, extensionId }) => {
@@ -30,22 +30,17 @@ test.describe('Chrome Extension E2E Tests', () => {
     // Verify we're on the options page
     expect(optionsPage.url()).toContain('options/options.html');
 
-    // Check if heading is present
+    // Check if heading is present - Candy Counter Settings
     const heading = optionsPage.locator('h1');
-    await expect(heading).toHaveText('Hello World Extension');
+    await expect(heading).toHaveText('🎃 Candy Counter Settings');
 
-    // Verify the options page message
-    const message = optionsPage.locator('p').first();
-    await expect(message).toContainText('Configure your extension settings');
+    // Test settings interaction - daily goal input
+    const dailyGoal = optionsPage.locator('#daily-goal');
+    await expect(dailyGoal).toBeVisible();
 
-    // Test settings interaction
-    const checkbox = optionsPage.locator('#enableFeature');
-    await expect(checkbox).toBeVisible();
-
-    // Toggle the checkbox
-    await checkbox.click();
-    const isChecked = await checkbox.isChecked();
-    expect(typeof isChecked).toBe('boolean');
+    // Theme dropdown
+    const themeSelect = optionsPage.locator('#theme-select');
+    await expect(themeSelect).toBeVisible();
   });
 
   test('should persist settings', async ({ context, extensionId }) => {
@@ -54,47 +49,52 @@ test.describe('Chrome Extension E2E Tests', () => {
     await optionsPage.goto(`chrome-extension://${extensionId}/options/options.html`);
     await optionsPage.waitForLoadState('networkidle');
 
-    // Set checkbox to unchecked
-    const checkbox = optionsPage.locator('#enableFeature');
-    if (await checkbox.isChecked()) {
-      await checkbox.click();
-    }
+    // Set daily goal to a specific value
+    const dailyGoal = optionsPage.locator('#daily-goal');
+    await dailyGoal.fill('25');
 
-    // Verify it's unchecked
-    await expect(checkbox).not.toBeChecked();
+    // Save settings
+    const saveBtn = optionsPage.locator('#save-btn');
+    await saveBtn.click();
+
+    // Wait for confirmation
+    const confirmation = optionsPage.locator('#confirmation');
+    await expect(confirmation).toBeVisible();
 
     // Reload page
     await optionsPage.reload();
     await optionsPage.waitForLoadState('networkidle');
 
-    // Should still be unchecked (if storage is working)
-    // Note: This might not work in test environment without proper chrome.storage mock
+    // Should have persisted value
+    await expect(dailyGoal).toHaveValue('25');
   });
 
-  test('should handle navigation between popup and options pages', async ({
+  test('should handle navigation between sidebar and options pages', async ({
     context,
     extensionId,
   }) => {
-    // Open popup
-    const popup = await context.newPage();
-    await popup.goto(`chrome-extension://${extensionId}/popup/popup.html`);
-    await popup.waitForLoadState('networkidle');
+    // Open sidebar
+    const sidebar = await context.newPage();
+    await sidebar.goto(`chrome-extension://${extensionId}/sidebar/sidebar.html`);
+    await sidebar.waitForLoadState('networkidle');
 
-    // Verify popup loaded
-    const popupHeading = popup.locator('h1');
-    await expect(popupHeading).toHaveText('Hello World');
+    // Verify sidebar loaded - check greeting and candy count
+    const greeting = sidebar.locator('#greeting');
+    await expect(greeting).toBeVisible();
+    const candyCount = sidebar.locator('#candy-count');
+    await expect(candyCount).toBeVisible();
 
     // Open options page in new tab
     const optionsPage = await context.newPage();
     await optionsPage.goto(`chrome-extension://${extensionId}/options/options.html`);
     await optionsPage.waitForLoadState('networkidle');
 
-    // Verify options page loaded
+    // Verify options page loaded - Candy Counter Settings
     const optionsHeading = optionsPage.locator('h1');
-    await expect(optionsHeading).toHaveText('Hello World Extension');
+    await expect(optionsHeading).toHaveText('🎃 Candy Counter Settings');
 
     // Both pages should be accessible
-    expect(popup.url()).toContain('popup/popup.html');
+    expect(sidebar.url()).toContain('sidebar/sidebar.html');
     expect(optionsPage.url()).toContain('options/options.html');
   });
 });

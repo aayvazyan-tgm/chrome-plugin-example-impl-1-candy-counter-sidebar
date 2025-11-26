@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Candy Counter</title>
+    <link rel="stylesheet" href="sidebar.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🎃 Candy Counter 🎃</h1>
+        <p id="greeting" class="greeting">Welcome, trick-or-treater! 🎃</p>
+      </header>
+
+      <main>
+        <section class="candy-display">
+          <div class="candy-count-wrapper">
+            <span id="candy-count" class="candy-count">0</span>
+            <span class="candy-label">candies</span>
+          </div>
+        </section>
+
+        <section class="progress-section">
+          <div class="progress-container">
+            <div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+          </div>
+          <p class="progress-label">Progress to daily goal</p>
+        </section>
+
+        <section class="message-section">
+          <p id="spooky-message" class="spooky-message">Your cauldron is empty... 🎃</p>
+        </section>
+
+        <section class="actions">
+          <button id="increment-btn" class="btn btn-primary">+1 Candy 🍬</button>
+          <button id="reset-btn" class="btn btn-secondary">Reset 🔄</button>
+        </section>
+      </main>
+
+      <footer>
+        <a href="#" id="options-link" class="options-link">⚙️ Settings</a>
+      </footer>
+    </div>
+
+    <script src="sidebar.js"></script>
+  </body>
+</html>

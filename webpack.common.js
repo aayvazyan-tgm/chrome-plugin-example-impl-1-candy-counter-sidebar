@@ -6,6 +6,7 @@ module.exports = {
     'popup/popup': './src/popup/popup.ts',
     'options/options': './src/options/options.ts',
     'background/background': './src/background/background.ts',
+    'sidebar/sidebar': './src/sidebar/sidebar.ts',
   },
   module: {
     rules: [
@@ -45,6 +46,8 @@ module.exports = {
         { from: 'src/popup/popup.css', to: 'popup/popup.css' },
         { from: 'src/options/options.html', to: 'options/options.html' },
         { from: 'src/options/options.css', to: 'options/options.css' },
+        { from: 'src/sidebar/sidebar.html', to: 'sidebar/sidebar.html' },
+        { from: 'src/sidebar/sidebar.css', to: 'sidebar/sidebar.css' },
         { from: 'assets/icons', to: 'icons' },
       ],
     }),

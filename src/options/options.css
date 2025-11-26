@@ -1,37 +1,266 @@
+/* Base dark Halloween theme */
 body {
   margin: 0;
   padding: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: #f5f5f5;
+  background-color: #1a1a2e;
+  color: #e0e0e0;
+  min-height: 100vh;
 }
 
 .container {
-  max-width: 800px;
-  margin: 50px auto;
-  padding: 30px;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 40px 30px;
 }
 
 h1 {
-  color: #333;
-  margin-top: 0;
+  margin: 0 0 10px 0;
+  font-size: 28px;
+  text-align: center;
 }
 
-.settings {
-  margin-top: 30px;
-  padding-top: 20px;
-  border-top: 1px solid #e0e0e0;
+.subtitle {
+  text-align: center;
+  color: #888;
+  margin: 0 0 30px 0;
+  font-size: 14px;
 }
 
-label {
+/* Form styling */
+.settings-form {
+  background-color: #2a2a3e;
+  border-radius: 12px;
+  padding: 25px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #ccc;
+}
+
+.form-group input[type="number"],
+.form-group input[type="text"],
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #3a3a4e;
+  border-radius: 8px;
+  background-color: #1a1a2e;
+  color: #e0e0e0;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+
+.form-group input[type="number"]:focus,
+.form-group input[type="text"]:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #ff6b35;
+}
+
+.form-group select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+/* Checkbox styling */
+.checkbox-group label {
   display: flex;
   align-items: center;
   cursor: pointer;
   user-select: none;
 }
 
-input[type="checkbox"] {
+.checkbox-group input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
   margin-right: 10px;
+  cursor: pointer;
+  accent-color: #ff6b35;
+}
+
+.checkbox-group span {
+  font-weight: 500;
+}
+
+.hint {
+  display: block;
+  margin-top: 6px;
+  margin-left: 28px;
+  font-size: 12px;
+  color: #666;
+}
+
+/* Error message */
+.error-message {
+  display: block;
+  margin-top: 6px;
+  color: #ff4444;
+  font-size: 12px;
+}
+
+/* Form actions */
+.form-actions {
+  margin-top: 25px;
+}
+
+/* Buttons */
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.2s ease;
+  width: 100%;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  color: #fff;
+  background-color: #ff6b35;
+}
+
+/* Confirmation message */
+.confirmation-message {
+  margin-top: 15px;
+  padding: 12px;
+  background-color: rgba(76, 175, 80, 0.2);
+  border: 1px solid #4caf50;
+  border-radius: 8px;
+  color: #4caf50;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Theme: Classic Orange (default) */
+body.theme-classic-orange h1 {
+  color: #ff6b35;
+}
+
+body.theme-classic-orange .form-group input:focus,
+body.theme-classic-orange .form-group select:focus {
+  border-color: #ff6b35;
+}
+
+body.theme-classic-orange .checkbox-group input[type="checkbox"] {
+  accent-color: #ff6b35;
+}
+
+body.theme-classic-orange .btn-primary {
+  background-color: #ff6b35;
+}
+
+/* Theme: Vampire Red */
+body.theme-vampire-red {
+  background-color: #1a0a0a;
+}
+
+body.theme-vampire-red h1 {
+  color: #dc143c;
+}
+
+body.theme-vampire-red .settings-form {
+  background-color: #2a1a1a;
+}
+
+body.theme-vampire-red .form-group input[type="number"],
+body.theme-vampire-red .form-group input[type="text"],
+body.theme-vampire-red .form-group select {
+  background-color: #1a0a0a;
+  border-color: #3a2a2a;
+}
+
+body.theme-vampire-red .form-group input:focus,
+body.theme-vampire-red .form-group select:focus {
+  border-color: #dc143c;
+}
+
+body.theme-vampire-red .checkbox-group input[type="checkbox"] {
+  accent-color: #dc143c;
+}
+
+body.theme-vampire-red .btn-primary {
+  background-color: #dc143c;
+}
+
+/* Theme: Witch Purple */
+body.theme-witch-purple {
+  background-color: #1a0a1a;
+}
+
+body.theme-witch-purple h1 {
+  color: #9b59b6;
+}
+
+body.theme-witch-purple .settings-form {
+  background-color: #2a1a2a;
+}
+
+body.theme-witch-purple .form-group input[type="number"],
+body.theme-witch-purple .form-group input[type="text"],
+body.theme-witch-purple .form-group select {
+  background-color: #1a0a1a;
+  border-color: #3a2a3a;
+}
+
+body.theme-witch-purple .form-group input:focus,
+body.theme-witch-purple .form-group select:focus {
+  border-color: #9b59b6;
+}
+
+body.theme-witch-purple .checkbox-group input[type="checkbox"] {
+  accent-color: #9b59b6;
+}
+
+body.theme-witch-purple .btn-primary {
+  background-color: #9b59b6;
+}
+
+/* Spooky Mode Animations */
+body.spooky-mode h1 {
+  animation: spooky-glow 2s ease-in-out infinite;
+}
+
+body.spooky-mode .btn-primary {
+  animation: spooky-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes spooky-glow {
+  0%, 100% {
+    text-shadow: 0 0 5px currentColor;
+  }
+  50% {
+    text-shadow: 0 0 20px currentColor, 0 0 30px currentColor;
+  }
+}
+
+@keyframes spooky-pulse {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+  }
 }

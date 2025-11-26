@@ -1,10 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Hello World Extension",
+  "name": "Trick or Treat Candy Counter",
   "version": "1.0.0",
-  "description": "A simple Hello World Chrome extension with TypeScript",
+  "description": "A Halloween-themed candy tracking dashboard. Log treats, track progress toward daily goals, and customize your spooky experience!",
   "action": {
-    "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png",
@@ -19,11 +18,14 @@
     "128": "icons/icon-128.png",
     "512": "icons/icon-512.png"
   },
+  "side_panel": {
+    "default_path": "sidebar/sidebar.html"
+  },
   "background": {
     "service_worker": "background/background.js",
     "type": "module"
   },
-  "permissions": ["storage"],
+  "permissions": ["storage", "sidePanel"],
   "host_permissions": [],
   "options_ui": {
     "page": "options/options.html",

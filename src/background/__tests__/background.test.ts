@@ -1,4 +1,5 @@
 import '../../test-setup';
+import { DEFAULT_SETTINGS } from '../../shared/storage';
 
 describe('Background Service Worker', () => {
   beforeEach(() => {
@@ -12,7 +13,7 @@ describe('Background Service Worker', () => {
     expect(chrome.runtime.onInstalled.addListener).toHaveBeenCalled();
   });
 
-  it('should set default settings on install', async () => {
+  it('should set default candy counter settings on install', async () => {
     await import('../background');
 
     const addListenerMock = chrome.runtime.onInstalled.addListener as jest.Mock;
@@ -22,7 +23,7 @@ describe('Background Service Worker', () => {
     listener({ reason: 'install' });
 
     expect(chrome.storage.sync.set).toHaveBeenCalledWith({
-      enableFeature: true,
+      candyCounterSettings: DEFAULT_SETTINGS,
     });
   });
 

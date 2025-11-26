@@ -4,19 +4,56 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="options.css">
-  <title>Extension Options</title>
+  <title>Candy Counter Settings</title>
 </head>
 <body>
   <div class="container">
-    <h1>Hello World Extension</h1>
-    <p>Configure your extension settings below.</p>
-    <div class="settings">
-      <h2>Settings</h2>
-      <label>
-        <input type="checkbox" id="enableFeature">
-        Enable awesome feature
-      </label>
-    </div>
+    <h1>🎃 Candy Counter Settings</h1>
+    <p class="subtitle">Customize your spooky candy tracking experience!</p>
+
+    <form id="settings-form" class="settings-form">
+      <!-- Daily Goal -->
+      <div class="form-group">
+        <label for="daily-goal">Daily Candy Goal</label>
+        <input type="number" id="daily-goal" min="1" placeholder="10">
+        <span id="goal-error" class="error-message" hidden>Please enter a positive whole number</span>
+      </div>
+
+      <!-- Theme Selection -->
+      <div class="form-group">
+        <label for="theme-select">Theme</label>
+        <select id="theme-select">
+          <option value="classic-orange">🎃 Classic Orange</option>
+          <option value="vampire-red">🧛 Vampire Red</option>
+          <option value="witch-purple">🧙 Witch Purple</option>
+        </select>
+      </div>
+
+      <!-- Spooky Mode -->
+      <div class="form-group checkbox-group">
+        <label>
+          <input type="checkbox" id="spooky-mode">
+          <span>Enable Spooky Mode</span>
+        </label>
+        <span class="hint">Adds spooky animations throughout the extension</span>
+      </div>
+
+      <!-- Username -->
+      <div class="form-group">
+        <label for="username">Your Name (optional)</label>
+        <input type="text" id="username" placeholder="Enter your name for personalized greetings">
+      </div>
+
+      <!-- Save Button -->
+      <div class="form-actions">
+        <button type="submit" id="save-btn" class="btn btn-primary">Save Settings</button>
+      </div>
+
+      <!-- Confirmation Message -->
+      <div id="confirmation" class="confirmation-message" hidden>
+        ✓ Settings saved!
+      </div>
+    </form>
   </div>
   <script src="options.js"></script>
 </body>
